@@ -1,2 +1,7 @@
 pandas
 numpy
+
+# INTENTIONALLY VULNERABLE - for Mend scan testing only. Do not merge to main.
+# Django 3.2.12 has Critical (CVSS 9.8) SQL injection CVEs:
+#   CVE-2022-28346 (fixed in 3.2.13), CVE-2022-34265 (fixed in 3.2.14)
+Django==3.2.12
