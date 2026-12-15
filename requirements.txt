@@ -5,3 +5,7 @@ numpy
 # Django 3.2.12 has Critical (CVSS 9.8) SQL injection CVEs:
 #   CVE-2022-28346 (fixed in 3.2.13), CVE-2022-34265 (fixed in 3.2.14)
 Django==3.2.12
+
+# INTENTIONALLY VULNERABLE - for Mend scan testing only. Do not merge to main.
+# PyYAML 5.3.1: CVE-2020-14343 (Critical, CVSS 9.8, code execution via full_load), fixed in 5.4
+PyYAML==5.3.1
