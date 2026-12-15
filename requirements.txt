@@ -9,11 +9,3 @@ Django==3.2.12
 # --- More INTENTIONALLY VULNERABLE pins for Mend severity testing ---
 # CRITICAL: PyYAML 5.3.1 - CVE-2020-14343 (CVSS 9.8, code execution via full_load), fixed in 5.4
 PyYAML==5.3.1
-# CRITICAL: Pillow 8.1.0 - CVE-2021-25289 (CVSS 9.8, out-of-bounds write), fixed in 8.1.1
-Pillow==8.1.0
-# HIGH (major): urllib3 1.26.4 - CVE-2021-33503 (CVSS 7.5, ReDoS), fixed in 1.26.5
-urllib3==1.26.4
-# MEDIUM (minor): requests 2.31.0 - CVE-2024-35195 (CVSS 5.6), CVE-2024-47081 (CVSS 5.3), fixed in 2.32.4
-requests==2.31.0
-# EXTRA (high): PyJWT 1.7.1 - CVE-2022-29217 (CVSS 7.5, algorithm confusion), fixed in 2.4.0
-PyJWT==1.7.1
