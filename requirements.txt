@@ -1,11 +1,126 @@
 pandas
 numpy
 
-# INTENTIONALLY VULNERABLE - for Mend scan testing only. Do not merge to main.
-# Django 3.2.12 has Critical (CVSS 9.8) SQL injection CVEs:
-#   CVE-2022-28346 (fixed in 3.2.13), CVE-2022-34265 (fixed in 3.2.14)
-Django==3.2.12
+# =====================================================================
+# INTENTIONALLY VULNERABLE - 100 pinned packages for Mend scan testing.
+# Do NOT merge to main. Do NOT install in any real environment.
+# Format: <package>==<version>   # <CVE> (fixed in <version>)
+# =====================================================================
 
-# --- More INTENTIONALLY VULNERABLE pins for Mend severity testing ---
-# CRITICAL: PyYAML 5.3.1 - CVE-2020-14343 (CVSS 9.8, code execution via full_load), fixed in 5.4
-PyYAML==5.3.1
+# --- Web frameworks / servers ---
+Django==3.2.12                  # CVE-2022-28346, CVE-2022-34265 SQL injection (fixed 3.2.14)
+Flask==0.12.2                   # CVE-2018-1000656, CVE-2019-1010083 DoS (fixed 1.0)
+Werkzeug==0.15.2                # CVE-2019-14806 weak PIN randomness (fixed 0.15.3)
+Jinja2==2.10                    # CVE-2019-10906 sandbox escape (fixed 2.10.1)
+tornado==5.1.1                  # CVE-2023-28370 open redirect (fixed 6.3.2)
+aiohttp==3.7.3                  # CVE-2021-21330 open redirect (fixed 3.7.4)
+Twisted==20.3.0                 # CVE-2022-21712, CVE-2022-24801 (fixed 22.4.0)
+waitress==1.4.2                 # CVE-2020-5236 ReDoS (fixed 1.4.3)
+gunicorn==19.4.5                # CVE-2018-1000164 CRLF injection (fixed 19.5.0)
+bottle==0.12.18                 # CVE-2020-28473 web cache poisoning (fixed 0.12.19)
+fastapi==0.95.0                 # CVE-2024-24762 ReDoS via python-multipart (fixed 0.109.1)
+starlette==0.26.1               # CVE-2023-29159 path traversal (fixed 0.27.0)
+python-multipart==0.0.6         # CVE-2024-24762 ReDoS (fixed 0.0.7)
+Flask-Cors==3.0.8               # CVE-2020-25032 directory traversal (fixed 3.0.9)
+Flask-Caching==1.10.1           # CVE-2021-33026 pickle deserialization
+gevent==22.10.2                 # CVE-2023-41419 privilege escalation (fixed 23.9.0)
+aiosmtpd==1.4.4                 # CVE-2024-27305 SMTP smuggling (fixed 1.4.5)
+supervisor==3.3.2               # CVE-2017-11610 RCE via XML-RPC (fixed 3.3.3)
+Scrapy==1.8.0                   # CVE-2022-0577 cookie exposure (fixed 2.6.0)
+
+# --- HTTP / networking ---
+requests==2.31.0                # CVE-2024-35195, CVE-2024-47081 (fixed 2.32.4)
+urllib3==1.26.17                # CVE-2023-45803, CVE-2024-37891 (fixed 1.26.19)
+httplib2==0.18.0                # CVE-2021-21240 ReDoS (fixed 0.19.0)
+httpx==0.22.0                   # CVE-2021-41945 URL parsing (fixed 0.23.0)
+h11==0.12.0                     # CVE-2025-43859 request smuggling (fixed 0.16.0)
+idna==3.6                       # CVE-2024-3651 DoS (fixed 3.7)
+certifi==2022.9.24              # CVE-2022-23491 untrusted root CA (fixed 2022.12.7)
+dnspython==2.6.0                # CVE-2023-29483 DoS (fixed 2.6.1)
+paramiko==2.4.0                 # CVE-2018-1000805 auth bypass (fixed 2.4.2)
+rpyc==4.1.0                     # CVE-2019-16328 remote code execution (fixed 4.1.2)
+grpcio==1.53.0                  # CVE-2023-33953 DoS (fixed 1.53.2)
+protobuf==3.18.0                # CVE-2022-1941 DoS (fixed 3.18.3)
+
+# --- Crypto / auth ---
+cryptography==3.3.1             # CVE-2020-36242 buffer overflow (fixed 3.3.2)
+pyOpenSSL==17.3.0               # CVE-2018-1000807 use-after-free (fixed 17.5.0)
+pycrypto==2.6.1                 # CVE-2013-7459 heap overflow (unmaintained, no fix)
+pycryptodome==3.9.6             # CVE-2023-52323 side channel (fixed 3.19.1)
+rsa==4.0                        # CVE-2020-13757 signature malleability (fixed 4.1)
+ecdsa==0.13                     # CVE-2019-14853, CVE-2019-14859 (fixed 0.13.3)
+PyJWT==1.7.1                    # CVE-2022-29217 algorithm confusion (fixed 2.4.0)
+python-jose==3.3.0              # CVE-2024-33663 algorithm confusion (fixed 3.4.0)
+Authlib==1.3.0                  # CVE-2024-37568 algorithm confusion (fixed 1.3.1)
+oauthlib==3.2.0                 # CVE-2022-36087 DoS (fixed 3.2.1)
+pysaml2==6.1.0                  # CVE-2021-21238, CVE-2021-21239 signature bypass (fixed 6.5.0)
+python-gnupg==0.4.3             # CVE-2019-6690 improper input validation (fixed 0.4.4)
+
+# --- Parsing / serialization ---
+PyYAML==5.3.1                   # CVE-2020-14343 code execution via full_load (fixed 5.4)
+lxml==4.6.2                     # CVE-2021-28957 XSS in clean module (fixed 4.6.3)
+jsonpickle==1.4.1               # CVE-2020-22083 deserialization RCE
+ujson==1.35                     # CVE-2021-45958 stack buffer overflow (fixed 5.1.0)
+cbor2==5.5.1                    # CVE-2024-26134 DoS (fixed 5.6.2)
+configobj==5.0.8                # CVE-2023-26112 ReDoS (fixed 5.0.9)
+sqlparse==0.4.3                 # CVE-2023-30608 ReDoS (fixed 0.4.4)
+html5lib==0.9999999             # CVE-2016-9909, CVE-2016-9910 XSS (fixed 0.99999999)
+bleach==3.1.0                   # CVE-2020-6802 mXSS (fixed 3.1.1)
+mistune==0.8.3                  # CVE-2022-34749 ReDoS (fixed 2.0.3)
+markdown2==2.4.0                # CVE-2021-26813 ReDoS (fixed 2.4.1)
+markdown-it-py==2.1.0           # CVE-2023-26302, CVE-2023-26303 DoS (fixed 2.2.0)
+pymdown-extensions==9.11        # CVE-2023-32309 path traversal (fixed 10.0)
+Pygments==2.7.3                 # CVE-2021-27291 ReDoS (fixed 2.7.4)
+Mako==1.2.1                     # CVE-2022-40023 ReDoS (fixed 1.2.2)
+Babel==2.9.0                    # CVE-2021-42771 path traversal / code exec (fixed 2.9.1)
+
+# --- Documents / media ---
+Pillow==8.1.0                   # CVE-2021-25289 out-of-bounds write (fixed 8.1.1)
+reportlab==3.5.55               # CVE-2023-33733 code injection (fixed 3.6.13)
+PyPDF2==1.26.0                  # CVE-2022-24859 infinite loop (fixed 1.27.5)
+pypdf==3.8.1                    # CVE-2023-36464 infinite loop (fixed 3.9.0)
+fonttools==4.42.1               # CVE-2023-45139 XXE (fixed 4.43.0)
+
+# --- Data / ML ---
+scipy==1.7.3                    # CVE-2023-29824 use-after-free (fixed 1.8.0)
+scikit-learn==0.24.2            # CVE-2024-5206 sensitive data leak (fixed 1.5.0)
+joblib==1.1.0                   # CVE-2022-21797 code execution via eval (fixed 1.2.0)
+pyarrow==14.0.0                 # CVE-2023-47248 deserialization RCE (fixed 14.0.1)
+transformers==4.36.0            # CVE-2024-3568 deserialization RCE (fixed 4.38.0)
+keras==2.12.0                   # CVE-2024-3660 arbitrary code injection (fixed 2.13.1)
+nltk==3.6.5                     # CVE-2021-43854 ReDoS (fixed 3.6.6)
+mpmath==1.2.1                   # CVE-2021-29063 ReDoS (fixed 1.3.0)
+tqdm==4.66.2                    # CVE-2024-34062 code injection via CLI args (fixed 4.66.3)
+pydantic==1.10.12               # CVE-2024-3772 ReDoS (fixed 1.10.13)
+pydash==5.1.0                   # CVE-2023-26145 command injection (fixed 6.0.0)
+
+# --- Databases / queues ---
+SQLAlchemy==1.2.17              # CVE-2019-7164, CVE-2019-7548 SQL injection (fixed 1.3.0)
+PyMySQL==1.0.2                  # CVE-2024-36039 SQL injection (fixed 1.1.1)
+mysql-connector-python==8.0.13  # CVE-2019-2435 (fixed 8.0.14)
+pymongo==4.6.2                  # CVE-2024-5629 out-of-bounds read (fixed 4.6.3)
+redis==4.5.3                    # CVE-2023-28858 data leak on cancel (fixed 4.5.4)
+celery==4.4.7                   # CVE-2021-23727 command injection (fixed 5.2.2)
+
+# --- Jupyter / notebooks ---
+notebook==5.7.4                 # CVE-2019-9644 XSSI (fixed 5.7.6)
+nbconvert==6.0.7                # CVE-2021-32862 XSS (fixed 6.5.1)
+ipython==7.31.0                 # CVE-2022-21699 code execution (fixed 7.31.1)
+jupyter-core==4.11.1            # CVE-2022-39286 code execution (fixed 4.11.2)
+jupyterhub==1.4.2               # CVE-2021-41247 session handling (fixed 1.5.0)
+
+# --- Tooling / packaging / system ---
+setuptools==65.5.0              # CVE-2022-40897 ReDoS (fixed 65.5.1)
+wheel==0.37.1                   # CVE-2022-40898 ReDoS (fixed 0.38.1)
+virtualenv==20.26.5             # CVE-2024-53899 command injection (fixed 20.26.6)
+black==24.2.0                   # CVE-2024-21503 ReDoS (fixed 24.3.0)
+pyinstaller==5.13.0             # CVE-2023-49797 privilege escalation (fixed 5.13.1)
+cookiecutter==2.1.0             # CVE-2022-24065 command injection (fixed 2.1.1)
+GitPython==3.1.29               # CVE-2022-24439 RCE (fixed 3.1.30)
+ansible==2.9.0                  # CVE-2019-14846, CVE-2019-14856 info disclosure
+psutil==5.6.5                   # CVE-2019-18874 double free (fixed 5.6.6)
+future==0.18.2                  # CVE-2022-40899 DoS (fixed 0.18.3)
+zipp==3.18.2                    # CVE-2024-5569 infinite loop (fixed 3.19.1)
+py==1.11.0                      # CVE-2022-42969 ReDoS
+sentry-sdk==1.13.0              # CVE-2023-28117 cookie leak (fixed 1.14.0)
+vyper==0.3.1                    # CVE-2022-24788 buffer overflow (fixed 0.3.2)
